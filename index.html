@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev extension guided tour</title>
+<meta name="description" content="Twelve recorded tours of Cody Jackson's Dev extension for Rancher, one per feature area.">
+<style>
+  :root { --bg:#f7f7f8; --card:#fff; --ink:#1d1f24; --muted:#5d6370; --line:#e2e4e9; --accent:#2453ff; --tag:#eef1ff; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --card:#1d2026; --ink:#e8eaee; --muted:#a2a8b4; --line:#2e323a; --accent:#8aa2ff; --tag:#252b3d; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:40px 20px 64px; }
+  header h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  header .sub { color:var(--muted); margin:0 0 20px; }
+  a { color:var(--accent); }
+  .intro { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; }
+  .intro p { margin:0 0 8px; }
+  .intro ul { margin:8px 0 0; padding-left:20px; }
+  nav ol { list-style:none; padding:0; margin:28px 0 8px; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:8px; }
+  nav a { display:flex; gap:10px; align-items:baseline; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); text-decoration:none; }
+  nav a:hover { border-color:var(--accent); }
+  nav .n { color:var(--muted); min-width:1.4em; font-variant-numeric:tabular-nums; }
+  nav .len { margin-left:auto; color:var(--muted); font-size:.85rem; font-variant-numeric:tabular-nums; }
+  section { margin-top:44px; scroll-margin-top:16px; }
+  section h2 { font-size:1.4rem; margin:0 0 6px; }
+  section h2 .n { display:block; font-size:.8rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+  video { display:block; width:100%; max-width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; border:1px solid var(--line); margin:12px 0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; }
+  summary { cursor:pointer; font-weight:600; }
+  details ol { margin:10px 0 4px; padding-left:22px; }
+  details li { margin:4px 0; }
+  .note { color:var(--muted); font-size:.92rem; }
+  footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Dev extension: a guided tour</h1>
+    <p class="sub">Cody Jackson's <a href="https://github.com/codyrancher/dev-extension">Dev extension</a> for Rancher, recorded at version 0.3.870 for <a href="https://hackweek.opensuse.org/26/projects/rancher-agentic-software-workbench">Hack Week 26</a>.</p>
+  </header>
+  <div class="intro">
+    <p>To learn what the Dev extension can do, we wrote a guided tour of it. We installed it on a fresh Rancher exactly as published and went through it one feature at a time, checking each feature against Cody's code and on a running instance.</p>
+    <ul>
+      <li><strong>12 tours</strong>, one per feature area.</li>
+      <li><strong>On the real Rancher:</strong> a small controller sits beside the unchanged Dev page. Each step highlights part of the page, and a card explains what it is and what it does.</li>
+      <li><strong>Where each feature comes from:</strong> every tour opens with how things worked before and what Cody built.</li>
+      <li><strong>Read-only:</strong> the tours never save, run, post or delete anything.</li>
+    </ul>
+  </div>
+  <nav aria-label="Tours">
+    <ol>
+      <li><a href="#01-setup"><span class="n">1</span>What Dev is and how it is set up<span class="len">1:41</span></a></li>
+      <li><a href="#02-navigation"><span class="n">2</span>Finding your way<span class="len">1:43</span></a></li>
+      <li><a href="#03-my-work"><span class="n">3</span>My Work and Next up<span class="len">2:52</span></a></li>
+      <li><a href="#04-review"><span class="n">4</span>Reviewing a pull request<span class="len">2:15</span></a></li>
+      <li><a href="#05-fix"><span class="n">5</span>Fixing and answering feedback<span class="len">2:05</span></a></li>
+      <li><a href="#06-agent"><span class="n">6</span>Talking to the agent<span class="len">2:09</span></a></li>
+      <li><a href="#07-automations"><span class="n">7</span>Automations<span class="len">2:41</span></a></li>
+      <li><a href="#08-jira"><span class="n">8</span>Jira and interrupt duty<span class="len">1:38</span></a></li>
+      <li><a href="#09-tools"><span class="n">9</span>Tools<span class="len">1:48</span></a></li>
+      <li><a href="#10-notes"><span class="n">10</span>Notes<span class="len">1:13</span></a></li>
+      <li><a href="#11-settings"><span class="n">11</span>Settings and skills<span class="len">1:43</span></a></li>
+      <li><a href="#12-ranchers-live"><span class="n">12</span>Ranchers and Dev Live<span class="len">1:22</span></a></li>
+    </ol>
+  </nav>
+    <section id="01-setup">
+      <h2><span class="n">Tour 1 of 12</span>What Dev is and how it is set up</h2>
+      <p>Dev is a Rancher extension for developing Rancher with coding agents, from inside Rancher. Each issue and pull request gets a workspace with its own agent.</p>
+      <video controls preload="none" poster="posters/01-setup.jpg" src="videos/01-setup.mp4"></video>
+      <details>
+        <summary>Step by step (7 steps, 1:41)</summary>
+        <ol>
+          <li><strong>What Dev is:</strong> where it started (inside Cody's barn extension, August 2026) and what it is now.</li>
+          <li><strong>Dev in Rancher's menu:</strong> installed like any extension, with Apps Plus alongside it.</li>
+          <li><strong>Set up Dev:</strong> the whole setup on one page, read from what is already in the cluster.</li>
+          <li><strong>Dev's services:</strong> the eight parts setup creates, each linked to its object in Rancher.</li>
+          <li><strong>Your connections:</strong> GitHub first. Claude Code, Jira, Confluence and the rest are asked for the first time an action needs them.</li>
+          <li><strong>Who can use it:</strong> this Rancher's administrators, and whose GitHub token reads the shared queue.</li>
+          <li><strong>Additional information:</strong> installing, requirements, where credentials live, updating and removing.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="02-navigation">
+      <h2><span class="n">Tour 2 of 12</span>Finding your way</h2>
+      <p>One layout since 0.3.870: a side menu with your workspaces and Ranchers, five pages at its foot, and the Dev menu, Ask Dev and the bell at the top.</p>
+      <video controls preload="none" poster="posters/02-navigation.jpg" src="videos/02-navigation.mp4"></video>
+      <details>
+        <summary>Step by step (9 steps, 1:43)</summary>
+        <ol>
+          <li><strong>Finding your way:</strong> from two ways to work (Dev and the Focus deck) to one layout.</li>
+          <li><strong>The Dev menu:</strong> Interrupt duty, Live dev and Back to Rancher.</li>
+          <li><strong>Workspaces:</strong> grouped by your part (Developer, Reviewer, Jira, Other), each with its stage, the ones that need you first.</li>
+          <li><strong>Find a workspace:</strong> by title, issue or pull request number.</li>
+          <li><strong>Ranchers:</strong> this Rancher and the ones Dev creates.</li>
+          <li><strong>The five pages:</strong> My Work, Tools, Automations, Notes and Settings.</li>
+          <li><strong>Usage:</strong> the node's memory and disk.</li>
+          <li><strong>The bell and Ask Dev:</strong> what needs you, and an agent that sees all of Dev.</li>
+          <li><strong>Additional information:</strong> the phone layout, Ask Dev's shortcut, hover cards and the theme.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="03-my-work">
+      <h2><span class="n">Tour 3 of 12</span>My Work and Next up</h2>
+      <p>Next up ranks everything that needs you in one list, each card with the one button to press.</p>
+      <video controls preload="none" poster="posters/03-my-work.jpg" src="videos/03-my-work.mp4"></video>
+      <details>
+        <summary>Step by step (15 steps, 2:52)</summary>
+        <ol>
+          <li><strong>My Work and Next up:</strong> from separate lists to one ranked queue (0.3.863).</li>
+          <li><strong>My Work:</strong> whose work it is and when GitHub was last read.</li>
+          <li><strong>Next up:</strong> reviews, your pull requests, issues and agents waiting for an answer, from every repository you work in.</li>
+          <li><strong>A card:</strong> its title, why it is here, and one button.</li>
+          <li><strong>One button:</strong> starts the work and opens the workspace in a large window, without leaving My Work.</li>
+          <li><strong>Later, or done:</strong> snooze it, or mark it done until it changes.</li>
+          <li><strong>Kinds of cards:</strong> See the new commits, Start the review, Address feedback, Start fix, Fix checks, Answer.</li>
+          <li><strong>The rest of the queue:</strong> Show more, and how many are snoozed.</li>
+          <li><strong>Pull request lists:</strong> the ones that ask for your review, and your own with their checks.</li>
+          <li><strong>Assigned to me:</strong> your issues, each with Start fix.</li>
+          <li><strong>Recent workspaces:</strong> the ones you used last.</li>
+          <li><strong>Dependabot and SURE bugs:</strong> advisories, Dependabot's pull requests, and the team's Jira queue.</li>
+          <li><strong>Customize My Work:</strong> the layout changes by asking Dev's agent.</li>
+          <li><strong>Refresh:</strong> read GitHub now, or edit My Work.</li>
+          <li><strong>Additional information:</strong> where the layout lives, undo, and First steps for a new user.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="04-review">
+      <h2><span class="n">Tour 4 of 12</span>Reviewing a pull request</h2>
+      <p>A review is a workspace of its own: the agent reviews the change in several passes, you go through its findings, and one button posts them to GitHub.</p>
+      <video controls preload="none" poster="posters/04-review.jpg" src="videos/04-review.mp4"></video>
+      <details>
+        <summary>Step by step (11 steps, 2:15)</summary>
+        <ol>
+          <li><strong>Reviewing a pull request:</strong> from a card on My Work to a workspace of its own.</li>
+          <li><strong>Your reviews:</strong> each one under Reviewer, with its stage.</li>
+          <li><strong>The stages:</strong> Agent review, Your pass, Submitted, Developer responded, Approved, Merged. Dev moves it on by itself from GitHub.</li>
+          <li><strong>What to look at:</strong> the pull request, the agent's findings, the change, a static site build of it, the issue and the checks.</li>
+          <li><strong>The verdict:</strong> one button per stage. At Your pass it posts the review.</li>
+          <li><strong>The agent's conversation:</strong> the review runs as a tab. New starts another one, with Claude Code or Antigravity.</li>
+          <li><strong>Talking to it:</strong> the agent's report is in the chat, with what the conversation has cost so far.</li>
+          <li><strong>The pull request:</strong> its state, its reviewers and what they said, without going to GitHub.</li>
+          <li><strong>Its tabs:</strong> Findings, Conversation, Commits, Checks and Files changed.</li>
+          <li><strong>The change:</strong> the diff from the workspace's checkout. Ask puts a question about it to the agent.</li>
+          <li><strong>Additional information:</strong> what a full review checks, how one starts, and what happens after you post.</li>
+        </ol>
+      </details>
+      <p class="note">The steps that go through the findings one by one show while a review is at Your pass. The one in the video was already submitted.</p>
+    </section>
+    <section id="05-fix">
+      <h2><span class="n">Tour 5 of 12</span>Fixing and answering feedback</h2>
+      <p>Start fix goes the whole way: the agent reproduces the issue, fixes it, checks the fix and opens a draft pull request with its recordings.</p>
+      <video controls preload="none" poster="posters/05-fix.jpg" src="videos/05-fix.mp4"></video>
+      <details>
+        <summary>Step by step (10 steps, 2:05)</summary>
+        <ol>
+          <li><strong>Fixing and answering feedback:</strong> from a commit in the workspace to a draft pull request the agent opens.</li>
+          <li><strong>Your fixes:</strong> each one under Developer, with its stage.</li>
+          <li><strong>Start fix:</strong> on an issue of yours. The first time, Dev asks who commits and creates your fork.</li>
+          <li><strong>The stages:</strong> Assess, Code, Draft PR, In review, Feedback, Approved, Merged.</li>
+          <li><strong>The pull request it opened:</strong> in Dev and on GitHub, with its checks.</li>
+          <li><strong>The fix's conversation:</strong> what the agent reproduced, the cause, the fix and how it checked it.</li>
+          <li><strong>The change:</strong> the diff, and Ask.</li>
+          <li><strong>Static site:</strong> a build of the dashboard or Storybook from the workspace, to try.</li>
+          <li><strong>Your pull request in Dev:</strong> its reviewers, checks and threads, and the next button: Read the feedback, Send replies, Mark ready for review, Merge.</li>
+          <li><strong>Additional information:</strong> Address feedback, the commit author, and the board status.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="06-agent">
+      <h2><span class="n">Tour 6 of 12</span>Talking to the agent</h2>
+      <p>A workspace holds its conversations as tabs, each a chat over the agent's own terminal, with Claude Code or Antigravity. Ask Dev is an agent for the whole of Dev.</p>
+      <video controls preload="none" poster="posters/06-agent.jpg" src="videos/06-agent.mp4"></video>
+      <details>
+        <summary>Step by step (9 steps, 2:09)</summary>
+        <ol>
+          <li><strong>Talking to the agent:</strong> from a second extension to part of Dev.</li>
+          <li><strong>Conversations:</strong> one tab each. A tint means a reply you have not read, or a question for you.</li>
+          <li><strong>Its menu:</strong> rename, open larger, fork from here, close.</li>
+          <li><strong>Another conversation:</strong> Claude Code or Antigravity, with its own model and effort.</li>
+          <li><strong>The message box:</strong> commands, pasted pictures, and a check before sending anything that looks like a token.</li>
+          <li><strong>Files and thinking:</strong> attach a file to the agent's pod, and turn thinking on or off.</li>
+          <li><strong>Model and cost:</strong> from the last reply, and what the conversation has cost so far.</li>
+          <li><strong>Ask Dev:</strong> an agent for the whole of Dev, on every page.</li>
+          <li><strong>Additional information:</strong> chat or terminal, Stop, and resting conversations.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="07-automations">
+      <h2><span class="n">Tour 7 of 12</span>Automations</h2>
+      <p>Dev logs what happens on GitHub, in the workspaces and in Kubernetes, puts every event to each automation, and shows what each event set off.</p>
+      <video controls preload="none" poster="posters/07-automations.jpg" src="videos/07-automations.mp4"></video>
+      <details>
+        <summary>Step by step (13 steps, 2:41)</summary>
+        <ol>
+          <li><strong>Automations:</strong> from agent definitions to an events log and automations.</li>
+          <li><strong>The automations:</strong> the ones on this Rancher.</li>
+          <li><strong>Its last run:</strong> how it ended.</li>
+          <li><strong>Every run:</strong> when, which event, the result, how long it took, and its log.</li>
+          <li><strong>Run, edit, disable:</strong> and delete.</li>
+          <li><strong>Events:</strong> the log, newest first, from GitHub, the workspaces' stages and Kubernetes.</li>
+          <li><strong>An event:</strong> where it came from, what happened, when, by whom, and what it set off.</li>
+          <li><strong>Sources:</strong> GitHub read every three minutes, the stages and Kubernetes watched.</li>
+          <li><strong>Muted workspaces:</strong> still recorded, but they start nothing.</li>
+          <li><strong>What it does:</strong> an agent's conversation or a bash script.</li>
+          <li><strong>What sets it off:</strong> by hand, an event, a schedule, an API call or a resource change.</li>
+          <li><strong>A new one:</strong> blank or from one of five presets.</li>
+          <li><strong>Additional information:</strong> the team, trying it on recent events, and the skills repository.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="08-jira">
+      <h2><span class="n">Tour 8 of 12</span>Jira and interrupt duty</h2>
+      <p>SURE bugs is a list on My Work: the team's Jira queues, each bug with the triage step its status is waiting on.</p>
+      <video controls preload="none" poster="posters/08-jira.jpg" src="videos/08-jira.mp4"></video>
+      <details>
+        <summary>Step by step (7 steps, 1:38)</summary>
+        <ol>
+          <li><strong>Jira and interrupt duty:</strong> from Cody's earlier harness to My Work.</li>
+          <li><strong>SURE bugs:</strong> read from Jira with your own token.</li>
+          <li><strong>A queue:</strong> each one a saved Jira filter, with its count.</li>
+          <li><strong>A bug:</strong> its key, its title, and one button for the step it is waiting on.</li>
+          <li><strong>The triage steps:</strong> Review, Reproduce, Unstick and Fix, each a skill the agent runs in the bug's own workspace.</li>
+          <li><strong>Interrupt duty:</strong> each person's own switch. On, Next up lists these bugs.</li>
+          <li><strong>Additional information:</strong> the bugs' workspaces and their stages.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="09-tools">
+      <h2><span class="n">Tour 9 of 12</span>Tools</h2>
+      <p>A workspace holds the checkout and runs nothing. Anything that costs while it runs is a tool, with a pod and a lease of its own.</p>
+      <video controls preload="none" poster="posters/09-tools.jpg" src="videos/09-tools.mp4"></video>
+      <details>
+        <summary>Step by step (8 steps, 1:48)</summary>
+        <ol>
+          <li><strong>Tools:</strong> from one pod per workspace to leased tools.</li>
+          <li><strong>A tool:</strong> what it is, how many can run at once, and the ones running.</li>
+          <li><strong>A workspace's own:</strong> Storybook, a Rancher on an embedded k3s, Firefox and an e2e runner.</li>
+          <li><strong>The browser:</strong> one shared Chromium, with a context per workspace.</li>
+          <li><strong>Rancher (master):</strong> dashboard master as its CI builds it, in front of a Rancher.</li>
+          <li><strong>How to talk to one:</strong> its API, and the Apps Plus app it is made from.</li>
+          <li><strong>Workspace:</strong> the checkout everything attaches to.</li>
+          <li><strong>Additional information:</strong> leases, limits, Renew and Stop.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="10-notes">
+      <h2><span class="n">Tour 10 of 12</span>Notes</h2>
+      <p>Strata's notes are a Dev page now: labels on notes and on single lines, read and written by agents, backed up to GitHub once a day.</p>
+      <video controls preload="none" poster="posters/10-notes.jpg" src="videos/10-notes.mp4"></video>
+      <details>
+        <summary>Step by step (6 steps, 1:13)</summary>
+        <ol>
+          <li><strong>Notes:</strong> from Strata's own app to a Dev page.</li>
+          <li><strong>The notes:</strong> one card each.</li>
+          <li><strong>Search:</strong> by words and by labels.</li>
+          <li><strong>Backup:</strong> once a day to a private GitHub repository.</li>
+          <li><strong>A note:</strong> title, labels, toolbar, and labels on single lines.</li>
+          <li><strong>Additional information:</strong> saving, Markdown export, pins, and agents.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="11-settings">
+      <h2><span class="n">Tour 11 of 12</span>Settings and skills</h2>
+      <p>Settings holds your connections and what Dev uses on this Rancher. Skills have a page of their own, and a save reaches every running workspace.</p>
+      <video controls preload="none" poster="posters/11-settings.jpg" src="videos/11-settings.mp4"></video>
+      <details>
+        <summary>Step by step (8 steps, 1:43)</summary>
+        <ol>
+          <li><strong>Settings and skills:</strong> from skills shipped inside each release to a page of their own.</li>
+          <li><strong>Connections:</strong> GitHub, its token, the commit author, the browser session and the OAuth app.</li>
+          <li><strong>Not connected yet:</strong> Figma, a VPN, AWS and the SUSE registry, folded until needed.</li>
+          <li><strong>Agent CLI and Team:</strong> what new conversations open with, and whose work the automations act on.</li>
+          <li><strong>Skills:</strong> where the agents' skills come from.</li>
+          <li><strong>The skills:</strong> every skill, with a filter.</li>
+          <li><strong>A skill:</strong> read it, edit it, save it to all workspaces, or commit it.</li>
+          <li><strong>This Rancher's Dev:</strong> its version, what each newer release changes, updating and removing.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="12-ranchers-live">
+      <h2><span class="n">Tour 12 of 12</span>Ranchers and Dev Live</h2>
+      <p>Dev Live runs Dev from a workspace's own checkout, and an administrator's tab can switch to it and back. Ranchers lists this Rancher and the ones made for testing.</p>
+      <video controls preload="none" poster="posters/12-ranchers-live.jpg" src="videos/12-ranchers-live.mp4"></video>
+      <details>
+        <summary>Step by step (6 steps, 1:22)</summary>
+        <ol>
+          <li><strong>Ranchers and Dev Live:</strong> from seeing a change only once it was released to seeing it live.</li>
+          <li><strong>Ranchers:</strong> this Rancher and every Rancher made for testing, with how far each has got.</li>
+          <li><strong>A new Rancher:</strong> made by asking an agent, on AWS.</li>
+          <li><strong>Live:</strong> the workspace Dev Live runs from.</li>
+          <li><strong>Dev Live:</strong> whether it differs from the released Dev, and switching a tab to it and back.</li>
+          <li><strong>Additional information:</strong> a Rancher's own address, and what a tab on Dev Live runs.</li>
+        </ol>
+      </details>
+    </section>
+  <footer>
+    <p>Dev is by Cody Jackson: <a href="https://github.com/codyrancher/dev-extension">codyrancher/dev-extension</a>. These recordings show version 0.3.870, from before the Workbench changes.</p>
+  </footer>
+</main>
+</body>
+</html>
