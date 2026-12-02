@@ -46,7 +46,7 @@
     <p>To learn what the Dev extension can do, we wrote a guided tour of it. We installed it on a fresh Rancher exactly as published and went through it one feature at a time, checking each feature against Cody's code and on a running instance.</p>
     <ul>
       <li><strong>12 tours of Dev as published</strong> (0.3.870), one per feature area.</li>
-      <li><strong>3 tours of the Workbench</strong> (0.3.87602), our changes: sections by who moves next, views, and how issues and pull requests connect.</li>
+      <li><strong>4 tours of the Workbench</strong> (0.3.87602 and 0.3.87603), our changes: sections by who moves next, views, how issues and pull requests connect, and the Assistant.</li>
       <li><strong>On the real Rancher:</strong> a small controller sits beside the unchanged Dev page. Each step highlights part of the page, and a card explains what it is and what it does.</li>
       <li><strong>Where each feature comes from:</strong> every tour opens with how things worked before and what was built.</li>
       <li><strong>Read-only:</strong> the tours never save, run, post or delete anything. The Workbench tours put the presenter's own view back at the end.</li>
@@ -70,15 +70,16 @@
       <li><a href="#12-ranchers-live"><span class="n">12</span>Ranchers and Dev Live<span class="len">1:22</span></a></li>
     </ol>
     <h2 class="part">The Workbench</h2>
-    <p class="part-sub">Our changes to Dev, released as 0.3.87602: the Workbench, views, and how issues and pull requests connect.</p>
+    <p class="part-sub">Our changes to Dev, released as 0.3.87602 and 0.3.87603: the Workbench, views, how issues and pull requests connect, and the Assistant.</p>
     <ol>
       <li><a href="#13-workbench"><span class="n">13</span>The Workbench<span class="len">2:28</span></a></li>
-      <li><a href="#14-views"><span class="n">14</span>Views<span class="len">2:05</span></a></li>
+      <li><a href="#14-views"><span class="n">14</span>Views<span class="len">2:21</span></a></li>
       <li><a href="#15-links"><span class="n">15</span>How issues and pull requests connect<span class="len">1:36</span></a></li>
+      <li><a href="#16-assistant"><span class="n">16</span>The Assistant<span class="len">2:28</span></a></li>
     </ol>
   </nav>
     <section id="01-setup">
-      <h2><span class="n">Tour 1 of 15</span>What Dev is and how it is set up</h2>
+      <h2><span class="n">Tour 1 of 16</span>What Dev is and how it is set up</h2>
       <p>Dev is a Rancher extension for developing Rancher with coding agents, from inside Rancher. Each issue and pull request gets a workspace with its own agent.</p>
       <video controls preload="none" poster="posters/01-setup.jpg" src="videos/01-setup.mp4"></video>
       <details>
@@ -95,7 +96,7 @@
       </details>
     </section>
     <section id="02-navigation">
-      <h2><span class="n">Tour 2 of 15</span>Finding your way</h2>
+      <h2><span class="n">Tour 2 of 16</span>Finding your way</h2>
       <p>One layout since 0.3.870: a side menu with your workspaces and Ranchers, five pages at its foot, and the Dev menu, Ask Dev and the bell at the top.</p>
       <video controls preload="none" poster="posters/02-navigation.jpg" src="videos/02-navigation.mp4"></video>
       <details>
@@ -114,7 +115,7 @@
       </details>
     </section>
     <section id="03-my-work">
-      <h2><span class="n">Tour 3 of 15</span>My Work and Next up</h2>
+      <h2><span class="n">Tour 3 of 16</span>My Work and Next up</h2>
       <p>Next up ranks everything that needs you in one list, each card with the one button to press.</p>
       <video controls preload="none" poster="posters/03-my-work.jpg" src="videos/03-my-work.mp4"></video>
       <details>
@@ -139,7 +140,7 @@
       </details>
     </section>
     <section id="04-review">
-      <h2><span class="n">Tour 4 of 15</span>Reviewing a pull request</h2>
+      <h2><span class="n">Tour 4 of 16</span>Reviewing a pull request</h2>
       <p>A review is a workspace of its own: the agent reviews the change in several passes, you go through its findings, and one button posts them to GitHub.</p>
       <video controls preload="none" poster="posters/04-review.jpg" src="videos/04-review.mp4"></video>
       <details>
@@ -161,7 +162,7 @@
       <p class="note">The steps that go through the findings one by one show while a review is at Your pass. The one in the video was already submitted.</p>
     </section>
     <section id="05-fix">
-      <h2><span class="n">Tour 5 of 15</span>Fixing and answering feedback</h2>
+      <h2><span class="n">Tour 5 of 16</span>Fixing and answering feedback</h2>
       <p>Start fix goes the whole way: the agent reproduces the issue, fixes it, checks the fix and opens a draft pull request with its recordings.</p>
       <video controls preload="none" poster="posters/05-fix.jpg" src="videos/05-fix.mp4"></video>
       <details>
@@ -181,7 +182,7 @@
       </details>
     </section>
     <section id="06-agent">
-      <h2><span class="n">Tour 6 of 15</span>Talking to the agent</h2>
+      <h2><span class="n">Tour 6 of 16</span>Talking to the agent</h2>
       <p>A workspace holds its conversations as tabs, each a chat over the agent's own terminal, with Claude Code or Antigravity. Ask Dev is an agent for the whole of Dev.</p>
       <video controls preload="none" poster="posters/06-agent.jpg" src="videos/06-agent.mp4"></video>
       <details>
@@ -200,7 +201,7 @@
       </details>
     </section>
     <section id="07-automations">
-      <h2><span class="n">Tour 7 of 15</span>Automations</h2>
+      <h2><span class="n">Tour 7 of 16</span>Automations</h2>
       <p>Dev logs what happens on GitHub, in the workspaces and in Kubernetes, puts every event to each automation, and shows what each event set off.</p>
       <video controls preload="none" poster="posters/07-automations.jpg" src="videos/07-automations.mp4"></video>
       <details>
@@ -223,7 +224,7 @@
       </details>
     </section>
     <section id="08-jira">
-      <h2><span class="n">Tour 8 of 15</span>Jira and interrupt duty</h2>
+      <h2><span class="n">Tour 8 of 16</span>Jira and interrupt duty</h2>
       <p>SURE bugs is a list on My Work: the team's Jira queues, each bug with the triage step its status is waiting on.</p>
       <video controls preload="none" poster="posters/08-jira.jpg" src="videos/08-jira.mp4"></video>
       <details>
@@ -240,7 +241,7 @@
       </details>
     </section>
     <section id="09-tools">
-      <h2><span class="n">Tour 9 of 15</span>Tools</h2>
+      <h2><span class="n">Tour 9 of 16</span>Tools</h2>
       <p>A workspace holds the checkout and runs nothing. Anything that costs while it runs is a tool, with a pod and a lease of its own.</p>
       <video controls preload="none" poster="posters/09-tools.jpg" src="videos/09-tools.mp4"></video>
       <details>
@@ -258,7 +259,7 @@
       </details>
     </section>
     <section id="10-notes">
-      <h2><span class="n">Tour 10 of 15</span>Notes</h2>
+      <h2><span class="n">Tour 10 of 16</span>Notes</h2>
       <p>Strata's notes are a Dev page now: labels on notes and on single lines, read and written by agents, backed up to GitHub once a day.</p>
       <video controls preload="none" poster="posters/10-notes.jpg" src="videos/10-notes.mp4"></video>
       <details>
@@ -274,7 +275,7 @@
       </details>
     </section>
     <section id="11-settings">
-      <h2><span class="n">Tour 11 of 15</span>Settings and skills</h2>
+      <h2><span class="n">Tour 11 of 16</span>Settings and skills</h2>
       <p>Settings holds your connections and what Dev uses on this Rancher. Skills have a page of their own, and a save reaches every running workspace.</p>
       <video controls preload="none" poster="posters/11-settings.jpg" src="videos/11-settings.mp4"></video>
       <details>
@@ -292,7 +293,7 @@
       </details>
     </section>
     <section id="12-ranchers-live">
-      <h2><span class="n">Tour 12 of 15</span>Ranchers and Dev Live</h2>
+      <h2><span class="n">Tour 12 of 16</span>Ranchers and Dev Live</h2>
       <p>Dev Live runs Dev from a workspace's own checkout, and an administrator's tab can switch to it and back. Ranchers lists this Rancher and the ones made for testing.</p>
       <video controls preload="none" poster="posters/12-ranchers-live.jpg" src="videos/12-ranchers-live.mp4"></video>
       <details>
@@ -308,7 +309,7 @@
       </details>
     </section>
     <section id="13-workbench">
-      <h2><span class="n">Tour 13 of 15</span>The Workbench</h2>
+      <h2><span class="n">Tour 13 of 16</span>The Workbench</h2>
       <p>Next up became the Workbench: the same cards in sections by who moves next, and inside a section what blocks someone comes first.</p>
       <video controls preload="none" poster="posters/13-workbench.jpg" src="videos/13-workbench.mp4"></video>
       <details>
@@ -324,30 +325,31 @@
           <li><strong>A red card:</strong> conflicts or a failing check, and the line that says which.</li>
           <li><strong>Waiting on others:</strong> your own work first, the longest waiting first, then the pull requests you reviewed.</li>
           <li><strong>Unassigned issues:</strong> one line after the sections, with Pick one.</li>
-          <li><strong>Additional information:</strong> the tabs, the order holding still, Show more, phones, Snooze and Done.</li>
+          <li><strong>Additional information:</strong> the tabs and the filter row, Suggested work, the order holding still, Show more, phones, Snooze and Done.</li>
         </ol>
       </details>
     </section>
     <section id="14-views">
-      <h2><span class="n">Tour 14 of 15</span>Views</h2>
-      <p>A view is a filter in GitHub's project syntax over every tab and count of the Workbench, saved by name, or brought in from a GitHub project view.</p>
+      <h2><span class="n">Tour 14 of 16</span>Views</h2>
+      <p>A view is a filter in GitHub's project syntax over every tab and count of the Workbench, saved by name, or brought in from a GitHub project view. Since 0.3.87603 one row holds the views, the filter, and the Repo and Milestone buttons, which write their choice into the filter.</p>
       <video controls preload="none" poster="posters/14-views.jpg" src="videos/14-views.mp4"></video>
       <details>
-        <summary>Step by step (8 steps, 2:05)</summary>
+        <summary>Step by step (9 steps, 2:21)</summary>
         <ol>
-          <li><strong>Views:</strong> from one list with no way to narrow it to GitHub-style views (0.3.87602).</li>
-          <li><strong>The filter:</strong> label, status, repo, milestone, assignee, title, is, has and no, with - for not, commas for any of, and * for any text.</li>
+          <li><strong>Views:</strong> from one list with no way to narrow it to GitHub-style views in one row (0.3.87602; one row since 0.3.87603).</li>
+          <li><strong>The filter:</strong> Views, the filter, Repo and Milestone in one row; the field takes label, status, repo, milestone, assignee, title, is, has and no, with - for not, commas for any of, and * for any text.</li>
           <li><strong>A filter typed:</strong> it applies as typing rests, and a line says how many cards it keeps.</li>
           <li><strong>Every tab follows:</strong> each tab counts only what the filter keeps.</li>
+          <li><strong>Repo and Milestone:</strong> a choice goes into the filter, at its front, so one filter holds them all.</li>
           <li><strong>Saved by name:</strong> save the filter as a view; the same name updates it.</li>
-          <li><strong>A saved view in use:</strong> its filter in the field and its name on the button.</li>
+          <li><strong>A saved view in use:</strong> its filter in the field and its name on the button; a change offers Update, Save as new and Revert.</li>
           <li><strong>A GitHub project view:</strong> bring one in by its link; its board is the one status reads.</li>
           <li><strong>Additional information:</strong> what is not read, which board status reads, one view at a time.</li>
         </ol>
       </details>
     </section>
     <section id="15-links">
-      <h2><span class="n">Tour 15 of 15</span>How issues and pull requests connect</h2>
+      <h2><span class="n">Tour 15 of 16</span>How issues and pull requests connect</h2>
       <p>A pull request is an issue's only when it says Fixes #n or lists the issue under Related Issue, whoever wrote it. A mention never counts, and the team's board finishes what QA has.</p>
       <video controls preload="none" poster="posters/15-links.jpg" src="videos/15-links.mp4"></video>
       <details>
@@ -362,8 +364,28 @@
         </ol>
       </details>
     </section>
+    <section id="16-assistant">
+      <h2><span class="n">Tour 16 of 16</span>The Assistant</h2>
+      <p>Suggested work asks an agent to rank your Workbench cards for the time you have, and its picks come back as cards with each card's own button. The Assistant also lists what needs you. Nothing starts until you press.</p>
+      <video controls preload="none" poster="posters/16-assistant.jpg" src="videos/16-assistant.mp4"></video>
+      <details>
+        <summary>Step by step (10 steps, 2:28)</summary>
+        <ol>
+          <li><strong>The Assistant:</strong> from a panel of conversations to one that opens on what needs you and on suggested work (0.3.87603).</li>
+          <li><strong>Suggested work:</strong> in the Workbench's header, it opens the panel on the Assistant with the ask's options.</li>
+          <li><strong>The ask:</strong> I want to (Develop, Review or Catch up, each with its count), From (this filter or all of the Workbench), I have (30 minutes, 2 hours or the day), Depth (Quick or Thorough).</li>
+          <li><strong>The words and Ask:</strong> the choices write the ask, words of your own are kept, and Ask starts a conversation with the agent.</li>
+          <li><strong>One line over the feed:</strong> with something in the feed, the ask is one line with Change and Ask.</li>
+          <li><strong>Picks for you:</strong> the answer, a plan and then numbered picks, each with its title, effort, issue and why.</li>
+          <li><strong>A pick:</strong> its button is its Workbench card's own; Start fix asks first, on the pick; Ask about this opens the conversation.</li>
+          <li><strong>Ask next:</strong> the agent's follow-up questions; one press asks it in the same conversation.</li>
+          <li><strong>Its tab and its count:</strong> the panel's first tab, pinned, with a count on it and on the header button.</li>
+          <li><strong>Additional information:</strong> Needs you, Today and Earlier, Dismiss, your asks, and that nothing starts until you press.</li>
+        </ol>
+      </details>
+    </section>
   <footer>
-    <p>Dev is by Cody Jackson: <a href="https://github.com/codyrancher/dev-extension">codyrancher/dev-extension</a>. Tours 1 to 12 show version 0.3.870, from before the Workbench changes. Tours 13 to 15 show 0.3.87602, the Workbench, built on Dev by Marcelo Fukumoto.</p>
+    <p>Dev is by Cody Jackson: <a href="https://github.com/codyrancher/dev-extension">codyrancher/dev-extension</a>. Tours 1 to 12 show version 0.3.870, from before the Workbench changes. Tours 13 to 16 show 0.3.87603, the Workbench and its Assistant, built on Dev by Marcelo Fukumoto.</p>
   </footer>
 </main>
 </body>
