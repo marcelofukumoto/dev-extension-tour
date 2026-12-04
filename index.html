@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev extension guided tour</title>
-<meta name="description" content="Recorded tours of Cody Jackson's Dev extension for Rancher, of the Workbench, our changes to it, and a film of Dev Live.">
+<meta name="description" content="Recorded tours of Cody Jackson's Dev extension for Rancher, of the Workbench, our changes to it, a film of Dev Live, and an animated film of the whole story.">
 <style>
   :root { --bg:#f7f7f8; --card:#fff; --ink:#1d1f24; --muted:#5d6370; --line:#e2e4e9; --accent:#2453ff; --tag:#eef1ff; color-scheme: light; }
   @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --card:#1d2026; --ink:#e8eaee; --muted:#a2a8b4; --line:#2e323a; --accent:#8aa2ff; --tag:#252b3d; color-scheme: dark; } }
@@ -33,6 +33,7 @@
   details ol { margin:10px 0 4px; padding-left:22px; }
   details li { margin:4px 0; }
   .note { color:var(--muted); font-size:.92rem; }
+  .feature + .feature { margin-top:28px; }
   .feature { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:18px 22px; }
   .feature details { background:var(--bg); }
   footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
@@ -47,6 +48,7 @@
   <div class="intro">
     <p>To learn what the Dev extension can do, we wrote a guided tour of it. We installed it on a fresh Rancher exactly as published and went through it one feature at a time, checking each feature against Cody's code and on a running instance.</p>
     <ul>
+      <li><strong>The story, animated:</strong> <a href="#ai-story">a short film</a> of how our use of AI grew, from one helper to the Workbench.</li>
       <li><strong>12 tours of Dev as published</strong> (0.3.870), one per feature area.</li>
       <li><strong>6 tours of the Workbench</strong> (0.3.87602 to 0.3.87605), our changes: sections by who moves next, views, how issues and pull requests connect, the Assistant, snooze with a reason, and how a fix and a review are made.</li>
       <li><strong>Dev Live, filmed</strong> (0.3.87612): <a href="#devlive">one real run</a> of the loop that lets the Workbench change itself, from the ask to everyone having it.</li>
@@ -55,6 +57,12 @@
       <li><strong>Read-only:</strong> the tours never save, run, post or delete anything. The Workbench tours put the presenter's own view back at the end.</li>
     </ul>
   </div>
+  <section id="ai-story" class="feature">
+    <h2><span class="n">The story, animated</span>From one AI helper to the Workbench</h2>
+    <p>How our use of AI grew over this project, as a short film: the SUSE chameleon starts out with a wooden AI shield, grows stronger with every fight, is knocked down by a dragon too big to take on alone, and wins once Rancher and an army of agents join in. That last part is the Workbench: many agents at work, inside Rancher.</p>
+    <video controls preload="none" poster="posters/ai-story.jpg" src="videos/ai-story.mp4"></video>
+    <p class="note">2:12, with sound.</p>
+  </section>
   <section id="devlive" class="feature">
     <h2><span class="n">Dev Live, filmed</span>The Workbench changes itself</h2>
     <p>One real run, start to end, of the part we think matters most: ask the Live workspace's agent for a change, see it in a Live tab, release it with one command, and everyone gets it, with a tour of what changed in <strong>What's new</strong>.</p>
