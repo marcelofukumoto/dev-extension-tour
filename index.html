@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev extension guided tour</title>
-<meta name="description" content="Recorded tours of Cody Jackson's Dev extension for Rancher, and of the Workbench, our changes to it.">
+<meta name="description" content="Recorded tours of Cody Jackson's Dev extension for Rancher, of the Workbench, our changes to it, and a film of Dev Live.">
 <style>
   :root { --bg:#f7f7f8; --card:#fff; --ink:#1d1f24; --muted:#5d6370; --line:#e2e4e9; --accent:#2453ff; --tag:#eef1ff; color-scheme: light; }
   @media (prefers-color-scheme: dark) { :root { --bg:#14161a; --card:#1d2026; --ink:#e8eaee; --muted:#a2a8b4; --line:#2e323a; --accent:#8aa2ff; --tag:#252b3d; color-scheme: dark; } }
@@ -33,6 +33,8 @@
   details ol { margin:10px 0 4px; padding-left:22px; }
   details li { margin:4px 0; }
   .note { color:var(--muted); font-size:.92rem; }
+  .feature { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:18px 22px; }
+  .feature details { background:var(--bg); }
   footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
 </style>
 </head>
@@ -47,11 +49,27 @@
     <ul>
       <li><strong>12 tours of Dev as published</strong> (0.3.870), one per feature area.</li>
       <li><strong>6 tours of the Workbench</strong> (0.3.87602 to 0.3.87605), our changes: sections by who moves next, views, how issues and pull requests connect, the Assistant, snooze with a reason, and how a fix and a review are made.</li>
+      <li><strong>Dev Live, filmed</strong> (0.3.87612): <a href="#devlive">one real run</a> of the loop that lets the Workbench change itself, from the ask to everyone having it.</li>
       <li><strong>On the real Rancher:</strong> a small controller sits beside the unchanged Dev page. Each step highlights part of the page, and a card explains what it is and what it does.</li>
       <li><strong>Where each feature comes from:</strong> every tour opens with how things worked before and what was built.</li>
       <li><strong>Read-only:</strong> the tours never save, run, post or delete anything. The Workbench tours put the presenter's own view back at the end.</li>
     </ul>
   </div>
+  <section id="devlive" class="feature">
+    <h2><span class="n">Dev Live, filmed</span>The Workbench changes itself</h2>
+    <p>One real run, start to end, of the part we think matters most: ask the Live workspace's agent for a change, see it in a Live tab, release it with one command, and everyone gets it, with a tour of what changed in <strong>What's new</strong>.</p>
+    <video controls preload="none" poster="posters/devlive.jpg" src="videos/devlive.mp4"></video>
+    <details>
+      <summary>What the film shows (4 parts, 3:43)</summary>
+      <ol>
+          <li><strong>Ask.</strong> On the Live workspace's page, a new conversation asks its agent to keep the open conversation's tab in view when the tabs do not all fit.</li>
+          <li><strong>See it.</strong> A normal tab still cuts the open tab off; a tab switched to Live already scrolls it into view.</li>
+          <li><strong>One command.</strong> The release's real output, replayed fast with a clock that shows the real time (39 minutes): tests, a signed commit, the agent's tour, the release, What's new. In this run it also took a fix the tour needed, and paused once when the tour agent asked a question.</li>
+          <li><strong>Everyone gets it, explained.</strong> In a normal tab after the release, the Workbench menu pulses, What's new says New, and the tour plays over the real page.</li>
+      </ol>
+    </details>
+    <p class="note">Dev Live itself (a Live build per tab, always the last good build, new builds announced and not forced) is Cody Jackson's. Guided tours, What's new, Current Live changes and the one-command release are what we built on top of it.</p>
+  </section>
   <nav aria-label="Tours">
     <h2 class="part">Dev, as published</h2>
     <p class="part-sub">Cody Jackson&#x27;s Dev at 0.3.870, one tour per feature area.</p>
@@ -428,7 +446,7 @@
       </details>
     </section>
   <footer>
-    <p>Dev is by Cody Jackson: <a href="https://github.com/codyrancher/dev-extension">codyrancher/dev-extension</a>. Tours 1 to 12 show version 0.3.870, from before the Workbench changes. Tours 13 to 16 show 0.3.87603, the Workbench and its Assistant, tour 17 shows 0.3.87604, snooze with a reason, and tour 18 shows 0.3.87605, how it works, built on Dev by Marcelo Fukumoto.</p>
+    <p>Dev is by Cody Jackson: <a href="https://github.com/codyrancher/dev-extension">codyrancher/dev-extension</a>. Tours 1 to 12 show version 0.3.870, from before the Workbench changes. Tours 13 to 16 show 0.3.87603, the Workbench and its Assistant, tour 17 shows 0.3.87604, snooze with a reason, and tour 18 shows 0.3.87605, how it works, built on Dev by Marcelo Fukumoto. The Dev Live film shows 0.3.87612.</p>
   </footer>
 </main>
 </body>
